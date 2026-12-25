@@ -9,3 +9,23 @@
 #appMenu-fxa-separator::before {
   border-image: none !important;
 }
+#tab-preview-panel {
+  --panel-border-radius: var(--photon-panel-border-radius) !important;
+  --panel-padding: 0 !important;
+  .tab-preview-content-main {
+    padding: 0 !important;
+    gap: 0 !important;
+  }
+  .tab-preview-text-container {
+    padding: var(--space-small);
+  }
+  .tab-preview-thumbnail-container {
+    margin: 0 !important;
+    width: 100% !important;
+    canvas {
+      border: none !important;
+      border-top: 1px solid var(--border-color-deemphasized) !important;
+      border-radius: 0 !important;
+    }
+  }
+}

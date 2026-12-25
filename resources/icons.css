@@ -306,6 +306,144 @@ menupopup > menu::after {
 #reader-mode-button-icon {
 	list-style-image: url("./icons/readerMode.svg") !important;
 }
+/* trust icon (no more tracking protection unless browser.urlbar.trustPanel.featureGate == false) */
+/* todo: recategorize */
+#trust-icon-container {
+	&.secure {
+		list-style-image: url("./icons/tracking-protection-no-trackers.svg") !important;
+	}
+	&.insecure, &.inactive, &.warning {
+	  list-style-image: url("./icons/tracking-protection-disabled.svg") !important;
+	}
+	&.scanning, &.breached {
+		list-style-image: light-dark(url("./icons/tracking-protection-animation.svg"),
+			url("./icons/tracking-protection-animation-brighttext.svg")) !important;
+	}
+	&.file, &:has(~ .localResource) {
+		list-style-image: url("./icons/document.svg") !important;
+	}
+}
+/* identity icons */
+/* most of this is only available with browser.urlbar.trustPanel.featureGate == false */
+/* todo: determine if i should keep this */
+#identity-icon {
+  list-style-image: url("./icons/info.svg") !important;
+	#identity-box[pageproxystate="valid"].chromeUI & {
+    list-style-image: var(--grayscale-logo) !important;
+	}
+	#identity-box[pageproxystate="valid"].localResource & {
+    list-style-image: url("./icons/document.svg") !important;
+	}
+	#identity-box[pageproxystate="invalid"] & {
+    list-style-image: url("./icons/find-in-page.svg") !important;
+	}
+	#identity-box[pageproxystate="valid"].extensionPage &,
+	#urlbar[actiontype="extension"] > .urlbar-input-container > #identity-box & {
+    list-style-image: url("./icons/extensions.svg") !important;
+	}
+	/* browser.urlbar.trustPanel.featureGate false */
+	#identity-box[pageproxystate="valid"].verifiedDomain &,
+	#identity-box[pageproxystate="valid"].mixedActiveBlocked & {
+    list-style-image: url("./icons/connection-secure.svg") !important;
+	}
+	#identity-box[pageproxystate="valid"].weakCipher &,
+  #identity-box[pageproxystate="valid"].mixedDisplayContent &,
+  #identity-box[pageproxystate="valid"].mixedDisplayContentLoadedActiveBlocked &,
+  #identity-box[pageproxystate="valid"].certUserOverridden &,
+  #identity-box[pageproxystate="valid"].certErrorPage & {
+		list-style-image: url("./icons/large-connection-mixed-passive-loaded.svg") !important;
+	}
+	#identity-box[pageproxystate="valid"].notSecure &,
+  #identity-box[pageproxystate="valid"].mixedActiveContent &,
+  #identity-box[pageproxystate="valid"].httpsOnlyErrorPage & {
+		list-style-image: url("./icons/large-connection-mixed-active-loaded.svg") !important;
+	}
+}
+/* permission icons */
+/* todo: https://permission.site/ */
+#permissions-granted-icon {
+	list-style-image: url("./icons/permissions.svg") !important;
+}
+.autoplay-media-icon.blocked-permission-icon {
+	list-style-image: url("./icons/autoplay-media-blocked.svg") !important;
+}
+.autoplay-media-icon:not(.blocked-permission-icon) {
+	list-style-image: url("./icons/autoplay-media.svg") !important;
+}
+.desktop-notification-icon.blocked-permission-icon {
+	list-style-image: url("./icons/desktop-notification-blocked.svg") !important;
+}
+.desktop-notification-icon:not(.blocked-permission-icon) {
+	list-style-image: url("./icons/desktop-notification.svg") !important;
+}
+.geo-icon.blocked-permission-icon {
+	list-style-image: url("./icons/geo-blocked.svg") !important;
+}
+#geo-sharing-icon {
+	background-image: url("./icons/geo.svg") !important;
+}
+.geo-icon:not(.blocked-permission-icon) {
+	list-style-image: url("./icons/geo.svg") !important;
+}
+/* favicons */
+/* todo: revisit */
+.all-tabs-item:has(.toolbarbutton-icon:is([src^="chrome://"], :not([src]))) > .all-tabs-button::before {
+	width: 18px;
+	height: 18px;
+	background-size: 18px;
+	margin-inline-end: 0px;
+	-moz-context-properties: fill, stroke;
+	fill: currentColor;
+	margin-inline-end: calc(var(--appmenu-noicon-inline-end)  * -1) !important;
+	padding-inline-end: 6px !important;
+}
+.all-tabs-item .all-tabs-button image:is([src^="chrome://"], :not([src])) {
+	opacity: 0;
+}
+.tab-icon-image[src="chrome://global/skin/icons/settings.svg"],
+.all-tabs-item:has(.toolbarbutton-icon[src="chrome://global/skin/icons/settings.svg"]) > .all-tabs-button::before,
+.urlbarView-favicon[src="page-icon:about:preferences"] {
+	content: url("./icons/settings.svg") !important;
+}
+.tab-icon-image[src="chrome://mozapps/skin/extensions/extension.svg"],
+.all-tabs-item:has(.toolbarbutton-icon[src="chrome://mozapps/skin/extensions/extension.svg"]) > .all-tabs-button::before,
+.urlbarView-favicon[src="page-icon:about:addons"] {
+	content: url("./icons/extensions.svg") !important;
+}
+.tab-icon-image[src="chrome://browser/skin/customize.svg"],
+.all-tabs-item:has(.toolbarbutton-icon[src="chrome://browser/skin/customize.svg"]) > .all-tabs-button::before {
+	content: url("./icons/personalize.svg") !important;
+}
+.all-tabs-item:has(.toolbarbutton-icon[src="chrome://browser/skin/customize.svg"]) > .all-tabs-button::before {
+	scale: 0.5;
+	transform-origin: top left;
+}
+.tab-icon-image[src="chrome://global/skin/icons/info.svg"],
+.all-tabs-item:has(.toolbarbutton-icon[src="chrome://global/skin/icons/info.svg"]) > .all-tabs-button::before {
+	content: url("./icons/info.svg") !important;
+}
+.tab-icon-image[src="chrome://global/skin/icons/warning.svg"],
+.all-tabs-item:has(.toolbarbutton-icon[src="chrome://global/skin/icons/warning.svg"]) > .all-tabs-button::before {
+	content: url("./icons/warning-16.svg") !important;
+}
+.tab-icon-image[src="chrome://browser/skin/privatebrowsing/favicon.svg"] {
+	content: url("./icons/private-browsing.svg") !important;
+}
+.all-tabs-item:has(.toolbarbutton-icon[src="chrome://branding/content/icon32.png"]) > .all-tabs-button::before {
+	content: url(chrome://branding/content/icon16.png) !important;
+}
+.all-tabs-item:has(.all-tabs-button image:not([src])) > .all-tabs-button::before, .tab-icon-image:not([src]), .tab-icon-image:-moz-broken {
+	content: url("./icons/globe1.svg") !important;
+}
+.all-tabs-item:has(.all-tabs-container-indicator image:not([src])) > .all-tabs-button::before {
+	background: none !important;
+	border-inline-start: 8px solid var(--identity-icon-color) !important;
+	padding-inline-start: 6px;
+	margin-top: 1px;
+}
+#TabsToolbar .tabbrowser-tab:not([image], [pinned]) .tab-icon-stack:not([busy]) .tab-icon-image {
+	visibility: collapse !important;
+}
 
 /* context menu icons */
 #context-back {

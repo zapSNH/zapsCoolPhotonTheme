@@ -77,6 +77,32 @@
     }
   }
 }
+#tabbrowser-tabs[orient="vertical"] {
+  .tabbrowser-tab:not([selected]:not([multiselected])) {
+    &::before {
+      content: "";
+      position: absolute;
+      display: block;
+      width: 100%;
+      border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+      z-index: 1;
+    }
+    &:last-of-type::after {
+      content: "";
+      position: absolute;
+      display: block;
+      width: 100%;
+      border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+      z-index: 1;
+      inset-block-end: 0;
+    }
+  }
+  .tabbrowser-tab[selected] + .tabbrowser-tab:not([multiselected]) {
+    &::before {
+      display: none;
+    }
+  }
+}
 /* signature zcpt random ass hover effect */
 .tabbrowser-tab:hover > .tab-stack > .tab-background[selected]::before {
   filter: brightness(125%) saturate(150%);
@@ -123,13 +149,20 @@
 }
 
 /* urlbar */
+:root { 
+	--urlbar-background-overhang-open: 7px !important;
+}
+@keyframes urlbar-grow {
+	0% {
+		transform: scaleX(0.99) scaleY(0.98);
+	}
+	100% {
+		transform: scale(1);
+	}
+}
 .urlbar {
   --urlbar-background-border-top-radius-open: var(--photon-border-radius) !important;
   --urlbar-input-container-border-width-open: 1px !important;
-  
-  /* overhang *//* todo: figure out if i really need to change this
-  --urlbar-background-overhang-open: 7px !important;
-  --urlbarview-joint-background-outset-inline: 4px !important;*/
   
   /* padding */
   --urlbar-input-container-padding: 0 !important;
@@ -143,16 +176,34 @@
   --urlbar-background-border-open: 1px solid var(--urlbar-border-color) !important;
   --urlbar-background-border-focused: var(--urlbar-background-border-open) !important;
   
+  /* animation */
+  &[open][popover-open] {
+    .urlbar-background {
+      transform-origin: bottom center;
+    }
+    .urlbarView-background {
+      transform-origin: top center;
+    }
+		.urlbar-background, .urlbarView-background {
+			animation-name: urlbar-grow !important;
+			animation-duration: var(--photon-speed-1) !important;
+			animation-timing-function: var(--animation-easing-function) !important;
+		}
+	}
+  
   &[focused]:not([open]) {
     z-index: 2;
     overflow: visible !important;
     .urlbar-background {
       box-shadow: var(--urlbar-background-box-shadow-open) !important;
       border-radius: 4px !important;
-      margin: calc(1px + (var(--urlbar-background-overhang-open) * -1)) calc(1px + (var(--urlbar-background-overhang-open) * -1)) !important;
+      margin: calc(1px + (var(--urlbar-background-overhang-open) * -1));
       outline: var(--urlbar-input-container-outline-open-focused) !important;
       overflow: visible !important;
     }
+  }
+  &[focused], &[open] {
+    --urlbar-inner-border-radius: var(--urlbarview-border-radius) !important;
   }
   &[open] {
     z-index: 2;
@@ -175,6 +226,16 @@
     .search-one-offs {
       margin-block-start: var(--space-small) !important;
     }
+    .urlbarView-row {
+      &:is([type="adaptive-history"], [type="history"], [type^="history_"], [type="semantic-history"]) {
+        .urlbarView-favicon {
+          mask-image: none !important;
+        }
+        .urlbarView-type-icon {
+          display: none;
+        }
+      }
+    }
   }
 }
 #navigator-toolbox {
@@ -196,8 +257,14 @@
   }
 }
 #trust-icon-container,
-#identity-box:has(#identity-icon-box[hasPermissions]) {
+#identity-box:has(#identity-icon-box[hasPermissions]),
+#identity-box.localResource[pageproxystate="invalid"] {
   aspect-ratio: 1;
+  justify-content: center;
+}
+#identity-permission-box {
+  margin-inline-start: 0 !important;
+  min-width: var(--urlbar-height) !important;
   justify-content: center;
 }
 #identity-box[pageproxystate="valid"]:is(.notSecureText, .chromeUI, .extensionPage) > .identity-box-button {
