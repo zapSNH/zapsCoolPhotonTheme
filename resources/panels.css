@@ -119,8 +119,9 @@ toolbarbutton.panel-subview-footer-button,
 	margin: 8px !important;
 	border-radius: inherit !important;
 }
-:not(#selection-shortcut-action-panel) > .panel-subview-body:not(#report-broken-site-panel-container,
-#selection-shortcut-action-panel) {
+:not(#selection-shortcut-action-panel) 
+> .panel-subview-body:not(#report-broken-site-panel-container,
+#selection-shortcut-action-panel, #tab-group-main) {
 	padding: 4px 0 !important;
 }
 .subviewbutton-back {
@@ -357,13 +358,13 @@ popupnotification .panel-footer {
 button:not([popovertarget]) > span.labelled.button-background[part="button"],
 button:not([popovertarget]) > span[part="chevron-button"][type="split"],
 :is(.panel-footer,
-#select-translations-panel-footer-button-group) > button:not(:has(+ moz-button-group)),
+#select-translations-panel-footer-button-group) > :is(button, moz-button):not(:has(+ moz-button-group)),
 .action-buttons > div,
 .action-buttons button {
 	border-radius: 0 !important;
 	margin: 0 !important;
 	margin-inline: 0px !important;
-	flex-grow: 1 !important;
+	width: 100% !important;
 	min-height: 38px !important;
 }
 .tab-group-create-actions {
@@ -399,7 +400,7 @@ moz-button:is(.primary,
 .trustpanel-section.panel-subview-footer-button,
 .panel-footer > .cancel-button,
 .panel-footer > .footer-button:has(~ .footer-button[slot="primary"]),
-#tab-group-editor-button-cancel {
+#tab-group-editor-button-cancel, #reset-pbm-panel-cancel-button {
 	--button-background-color-primary: #aaa2;
 	--button-background-color-primary-hover: #aaa4;
 	--button-background-color-primary-active: #1113;
@@ -418,7 +419,8 @@ moz-button:is(.primary,
 .popup-notification-primary-button,
 .action-buttons button.primary,
 #editBookmarkPanelDoneButton,
-.panel-footer > button[slot="primary"], #tab-group-editor-button-create {
+.panel-footer > button[slot="primary"], 
+#tab-group-editor-button-create, #reset-pbm-panel-confirm-button {
 	--button-background-color-primary: #0060df;
 	--button-background-color-primary-hover: #003eaa;
 	--button-background-color-primary-active: #002275;
@@ -979,8 +981,11 @@ toolbarbutton.panel-subview-footer-button {
 }
 /* Tab Group context menu */
 #tab-group-editor {
-	panel {
-		--panel-padding: 4px 0px !important;
+	panel{
+		--panel-padding: 12px 0 4px 0 !important;
+	}
+	panel.tab-group-editor-mode-create {
+		--panel-padding: 4px 0 0 0 !important;
 	}
 	.tab-group-editor-swatches, .tab-group-editor-name, #tab-group-suggestions-container {
 		margin-inline: 12px !important;
@@ -1008,7 +1013,6 @@ toolbarbutton.panel-subview-footer-button {
 		padding-top: 4px !important;
 	}
 	.panel-header {
-		padding: 0 !important;
 		margin-block-start: -3px !important;
 		margin-block-end: -4px !important;
 	}
@@ -1022,6 +1026,9 @@ toolbarbutton.panel-subview-footer-button {
 		&:last-child {
 			margin-block-end: 0 !important;
 		}
+	}
+	#tab-group-main {
+		padding: 0px !important;
 	}
 }
 /* tab group preview panel */

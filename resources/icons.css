@@ -1951,6 +1951,10 @@ img[src="chrome://browser/skin/preferences/category-general.svg"] {
 	margin-inline-end: var(--appmenu-icon-inline-end) !important;
 	list-style-image: url("./icons/openInNew.svg") !important;
 }
+#tabGroupEditor_copyAllLinks .toolbarbutton-icon {
+	margin-inline-end: var(--appmenu-icon-inline-end) !important;
+	list-style-image: url("./icons/link.svg") !important;
+}
 #tabGroupEditor_saveAndCloseGroup .toolbarbutton-icon {
 	margin-inline-end: var(--appmenu-icon-inline-end) !important;
 	list-style-image: url("./icons/close.svg") !important;

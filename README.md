@@ -1,7 +1,12 @@
 <!-- this is just an html file with extra steps -->
 <h1 align="center">
-	<img src="https://raw.githubusercontent.com/zapSNH/zapsCoolPhotonTheme/refs/heads/main/.github/logo-wordmark.svg" alt="z(ap's) cool photon theme" title="who the hell is zap anyway">
+	<img src="https://raw.githubusercontent.com/zapSNH/zapsCoolPhotonTheme/refs/heads/main/.github/wordmarknewer-r0.svg" alt="z(ap's) cool photon theme" title="who the hell is zap anyway">
 </h1>
+
+> [!NOTE]
+> A complete rewrite of the theme is planned, so development on the current iteration of this theme is paused.
+> 
+> See issue [#87](https://github.com/zapSNH/zapsCoolPhotonTheme/issues/87) for more information.
 <p align="center">
 	A <a href="https://www.userchrome.org/">userChrome</a> Firefox Photon theme for modern Firefox (and derivatives).
 	<br>
