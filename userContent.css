@@ -1,7 +1,5 @@
-/* zap's photon theme userContent */
-/* will be much less documented */
-@import url("./resources/content.css");
+/* zap's cool photon theme rewrite 1 */
+/* userContent.css */
 
-/* Your custom CSS files */
-/* You'll need to create customContent.css in this folder since it doesn't exist by default */
+/* custom content css */
 @import url("./customContent.css");
