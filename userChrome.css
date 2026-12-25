@@ -2,22 +2,22 @@
 /* userChrome.css */
 
 /* global variables */
-@import url("./global.css");
+@import url("./resources/global.css");
 
 /* tabs and urlbar */
-@import url("./tabs-urlbar.css");
+@import url("./resources/tabs-urlbar.css");
 
 /* icons */
-@import url("./icons.css");
+@import url("./resources/icons.css");
 
 /* browser popups */
-@import url("./browser-popups.css");
+@import url("./resources/browser-popups.css");
 
 /* context menus */
-@import url("./menu.css");
+@import url("./resources/menu.css");
 
 /* miscellaneous stuff (browser windows, preferences, etc.) */
-@import url("./misc.css");
+@import url("./resources/misc.css");
 
 /* custom chrome css */
-@import url("./customChrome.css");
+@import url("./resources/customChrome.css");

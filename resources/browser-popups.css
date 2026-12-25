@@ -1,1 +1,4 @@
 /* in-browser popups (appmenu, extension popups, etc.) */
+:root {
+  --a: 1px;
+}

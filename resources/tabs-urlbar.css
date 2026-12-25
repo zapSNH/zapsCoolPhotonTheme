@@ -1,1 +1,190 @@
 /* tabs and urlbar */
+:root {
+  --tab-margin-block: 0 !important;
+  --tab-border-radius: 0 !important;
+  --tab-margin-overflow-clip: 0 !important;
+}
+#tabbrowser-tabs[orient="vertical"] {
+  --tab-margin-inline-inner: 0 !important;
+  --tab-padding-block-start: 0 !important;
+  --tab-padding-block-end: 0 !important;
+}
+:root:not([uidensity]) {
+  --tab-min-height: 33px !important;
+}
+
+/* tabs */
+/* phixes */
+.tab-background {
+  outline: none !important;
+  border: none !important;
+  width: 100% !important;
+}
+/* tab highlight */
+.tab-background {
+  --tab-highlight: var(--lwt-tab-line-color, var(--lwt-tabs-border-color, var(--photon-accent)));
+  &::before {
+    display: block;
+    content: "";
+    height: 2px;
+    transition: all var(--photon-speed-2) var(--photon-easing-function);
+    background: var(--tab-highlight);
+    width: 100%;
+  }
+  &:not([selected],
+  [multiselected="true"])::before {
+    width: 0%;
+    opacity: 0;
+    filter: grayscale(100%);
+  }
+  .tabbrowser-tab:hover > .tab-stack > & {
+    &:not([selected])::before {
+      width: 100%;
+      opacity: .5;
+    }
+    &[multiselected="true"]::before {
+      filter: grayscale(0%);
+    }
+  }
+}
+/* tab separators */
+#TabsToolbar {
+  .tabbrowser-tab:not([selected]:not([multiselected])) {
+    &::before {
+      content: "";
+      position: absolute;
+      display: block;
+      height: 100%;
+      border-right: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+      z-index: 1;
+    }
+  }
+  .tabbrowser-tab[selected] + .tabbrowser-tab:not([multiselected]) {
+    &::before {
+      display: none;
+    }
+  }
+}
+/* signature zcpt random ass hover effect */
+.tabbrowser-tab:hover > .tab-stack > .tab-background[selected]::before {
+  filter: brightness(125%) saturate(150%);
+}
+/* tab container line */
+.tab-context-line {
+  inset-block-end: 1px !important;
+  border-radius: 0 !important;
+}
+/* tab content */
+.tab-content {
+  .tab-icon-stack {
+    order: 0;
+  }
+  .tab-label-container {
+    order: 1;
+  }
+  .tab-audio-button {
+    order: 2;
+  }
+  .tab-note-icon {
+    order: 3;
+  }
+  .tab-close-button {
+    order: 4;
+    border-radius: var(--photon-border-radius) !important;
+  }
+}
+/* vertical tabs */
+#tabs-newtab-button {
+  width: 100% !important;
+  padding-inline: var(--tab-padding-inline) !important;
+}
+/* urlbar */
+.urlbar {
+  --urlbar-background-border-top-radius-open: var(--photon-border-radius) !important;
+  --urlbar-background-overhang-open: 0.4em; /* i don't know either */
+  --urlbarview-joint-background-outset-inline: 2px !important;
+  --urlbar-input-container-padding: 0 !important;
+  --urlbar-basic-component-size: var(--urlbar-height) !important;
+  --urlbarview-padding: var(--space-small) !important;
+  --urlbarview-row-padding-block: var(--space-xsmall) !important;
+  --urlbarview-row-border: none !important;
+  --urlbarview-row-min-height: var(--space-medium) !important;
+  --urlbarview-row-gutter: var(--space-xxsmall) !important;
+  --urlbar-background-box-shadow-open: 0 5px 18px rgba(0,0,0,.2) !important;
+  --urlbar-background-border-open: 1px solid var(--urlbar-border-color) !important;
+  --urlbar-background-border-focused: var(--urlbar-background-border-open) !important;
+  .urlbarView {
+    padding-inline: var(--space-xsmall) !important;
+    &::before {
+      content: "";
+      display: block;
+      width: 100%;
+      border-top: 1px solid var(--urlbarview-separator-color) !important;
+      margin-block-start: var(--space-xxsmall) !important;
+      margin-block-end: var(--space-small) !important;
+    }
+    .search-one-offs {
+      margin-block-start: var(--space-small) !important;
+    }
+  }
+}
+:root:not([uidensity]) {
+  --urlbar-height: 30px !important;
+  --urlbar-padding-block: 5px !important;
+}
+.urlbarView-row {
+  background-clip: unset !important;
+}
+.urlbar-input-container {
+  outline: none !important;
+}
+/* urlbar items */
+#identity-box {
+  margin-inline-start: 0 !important;
+  #identity-icon-box {
+    margin-inline-start: 0 !important;
+  }
+}
+#trust-icon-container,
+#identity-box {
+  aspect-ratio: 1;
+  justify-content: center;
+}
+
+/* navbar */
+/* menu button separator */
+:root:not([uidensity="compact"]) #PanelUI-menu-button::before {
+  content: "";
+  display: block;
+  height: calc(100% - 6px);
+  border-left: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  margin-inline-end: 4px !important;
+}
+/* toolbarbutton spacing */
+#nav-bar .toolbaritem-combined-buttons {
+  margin-inline: 0 !important;
+}
+/* back button */
+:root:not([uidensity="compact"]) {
+  #back-button {
+  --toolbarbutton-padding-inner: 9px !important;
+    margin-left: 1px !important;
+    .toolbarbutton-icon {
+      border-radius: 50% !important;
+      background-color: var(--photon-back) !important;
+      outline: var(--photon-back-outline) 1px solid !important;
+      box-shadow: 0px 0px 4px var(--photon-back-shadow) !important;
+      transition: box-shadow var(--photon-speed-1) var(--photon-easing-function) !important;
+    }
+    &:not([disabled]) {
+      &:hover .toolbarbutton-icon {
+        background-color: var(--photon-back-hover) !important;
+        box-shadow: 0px 0px 5px var(--photon-back-shadow-hover) !important;
+      }
+      &:active .toolbarbutton-icon {
+        background-color: var(--photon-back-active) !important;
+        box-shadow: 0px 0px 5px var(--photon-back-shadow-hover) !important;
+      }
+    }
+  }
+}
