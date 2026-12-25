@@ -15,6 +15,9 @@
 
 /* tabs */
 /* phixes */
+#TabsToolbar {
+  z-index: 1 !important;
+}
 .tab-background {
   outline: none !important;
   border: none !important;
@@ -58,6 +61,15 @@
       border-right: 1px solid color-mix(in srgb, currentColor 20%, transparent);
       z-index: 1;
     }
+    &:last-of-type::after {
+      content: "";
+      position: absolute;
+      display: block;
+      height: 100%;
+      border-right: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+      z-index: 1;
+      inset-inline-end: 0;
+    }
   }
   .tabbrowser-tab[selected] + .tabbrowser-tab:not([multiselected]) {
     &::before {
@@ -93,26 +105,62 @@
     border-radius: var(--photon-border-radius) !important;
   }
 }
-/* vertical tabs */
+/* new tab button */
 #tabs-newtab-button {
-  width: 100% !important;
-  padding-inline: var(--tab-padding-inline) !important;
+  --toolbarbutton-padding-inner: 6px !important;
+  margin-inline-start: 1px !important;
+  :root:not([uidensity]) & {
+    height: 32px;
+  }
 }
+/* vertical tabs */
+#tabbrowser-tabs[orient="vertical"] {
+  #tabs-newtab-button {
+    width: 100% !important;
+    padding-inline: var(--tab-padding-inline) !important;
+  }
+}
+
 /* urlbar */
 .urlbar {
   --urlbar-background-border-top-radius-open: var(--photon-border-radius) !important;
-  --urlbar-background-overhang-open: 0.4em; /* i don't know either */
-  --urlbarview-joint-background-outset-inline: 2px !important;
+  --urlbar-input-container-border-width-open: 1px !important;
+  
+  /* overhang */
+  --urlbar-background-overhang-open: 7px !important;
+  --urlbarview-joint-background-outset-inline: 4px !important;
+  
+  /* padding */
   --urlbar-input-container-padding: 0 !important;
   --urlbar-basic-component-size: var(--urlbar-height) !important;
   --urlbarview-padding: var(--space-small) !important;
-  --urlbarview-row-padding-block: var(--space-xsmall) !important;
   --urlbarview-row-border: none !important;
+  --urlbarview-row-padding-block: var(--space-xsmall) !important;
   --urlbarview-row-min-height: var(--space-medium) !important;
   --urlbarview-row-gutter: var(--space-xxsmall) !important;
   --urlbar-background-box-shadow-open: 0 5px 18px rgba(0,0,0,.2) !important;
   --urlbar-background-border-open: 1px solid var(--urlbar-border-color) !important;
   --urlbar-background-border-focused: var(--urlbar-background-border-open) !important;
+  
+  &[focused]:not([open]) {
+    z-index: 2;
+    overflow: visible !important;
+    .urlbar-background {
+      box-shadow: var(--urlbar-background-box-shadow-open) !important;
+      border-radius: 4px !important;
+      margin: calc(1px + (var(--urlbar-background-overhang-open) * -1)) calc(1px + (var(--urlbar-background-overhang-open) * -1)) !important;
+      outline: var(--urlbar-input-container-outline-open-focused) !important;
+      overflow: visible !important;
+    }
+  }
+  &[open] {
+    z-index: 2;
+    --urlbar-background-border-open: var(--urlbar-input-container-outline-open-focused) !important;
+    .urlbar-input-container {
+      outline: none !important;
+    }
+  }
+  
   .urlbarView {
     padding-inline: var(--space-xsmall) !important;
     &::before {
@@ -128,15 +176,16 @@
     }
   }
 }
+#navigator-toolbox {
+	overflow: visible !important;
+	z-index: 3 !important;
+}
 :root:not([uidensity]) {
   --urlbar-height: 30px !important;
   --urlbar-padding-block: 5px !important;
 }
 .urlbarView-row {
   background-clip: unset !important;
-}
-.urlbar-input-container {
-  outline: none !important;
 }
 /* urlbar items */
 #identity-box {
@@ -146,12 +195,23 @@
   }
 }
 #trust-icon-container,
-#identity-box {
+#identity-box:has(#identity-icon-box[hasPermissions]) {
   aspect-ratio: 1;
   justify-content: center;
 }
+#identity-box[pageproxystate="valid"]:is(.notSecureText, .chromeUI, .extensionPage) > .identity-box-button {
+  border-inline-end: 1px solid var(--urlbarview-separator-color);
+  border-image: linear-gradient(transparent 15%, var(--urlbarview-separator-color) 15%, var(--urlbarview-separator-color) 85%, transparent 85%);
+  border-image-slice: 1;
+  &:not(:hover) {
+    background: transparent !important;
+  }
+}
 
 /* navbar */
+#nav-bar {
+  overflow: visible !important;
+}
 /* menu button separator */
 :root:not([uidensity="compact"]) #PanelUI-menu-button::before {
   content: "";
@@ -167,7 +227,7 @@
 /* back button */
 :root:not([uidensity="compact"]) {
   #back-button {
-  --toolbarbutton-padding-inner: 9px !important;
+    --toolbarbutton-padding-inner: 9px !important;
     margin-left: 1px !important;
     .toolbarbutton-icon {
       border-radius: 50% !important;
