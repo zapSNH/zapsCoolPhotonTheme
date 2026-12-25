@@ -1,4 +1,322 @@
 /* icons */
 :root {
-  --a: 1px;
+  /* grayscale logos */
+  --grayscale-logo: url("./icons/aboutdebugging-firefox-logo.svg") !important;
+  @media -moz-pref("uc.floorp") or -moz-pref("uc.forks", "floorp") {
+    --grayscale-logo: url("./icons/forks/floorp/floorp-grayscale.svg") !important;
+  }
+  @media -moz-pref("uc.waterfox") or -moz-pref("uc.forks", "waterfox") {
+    --grayscale-logo: url("./icons/forks/waterfox/waterfox-grayscale.svg") !important;
+  }
+  @media -moz-pref("uc.librewolf") or -moz-pref("uc.forks", "librewolf") {
+    --grayscale-logo: url("./icons/forks/librewolf/librewolf-grayscale.svg") !important;
+  }
+  @media -moz-pref("uc.tor") or -moz-pref("uc.forks", "tor") {
+    --grayscale-logo: url("./icons/forks/tor/tor-grayscale.svg") !important;
+  }
+  @media -moz-pref("uc.mullvad") or -moz-pref("uc.forks", "mullvad") {
+    --grayscale-logo: url("./icons/forks/mullvad/mullvad-grayscale.svg") !important;
+  }
+  @media -moz-pref("uc.icecat") or -moz-pref("uc.forks", "icecat") {
+    --grayscale-logo: url("./icons/forks/icecat/icecat-grayscale.svg") !important;
+  }
+  
+  /* quantum logos */
+  --quantum-logo: url("./icons/quantum/firefox-logo.svg");
+  @media -moz-pref("uc.logo.quantum") {
+    --grayscale-logo: url("./icons/quantum/aboutdebugging-firefox-logo.svg") !important;
+  }
+  @media -moz-pref("uc.logo.quantum.beta") {
+    --quantum-logo: url("./icons/quantum/firefox-logo-beta.svg") !important;
+  }
+  @media -moz-pref("uc.logo.quantum.dev") {
+    --quantum-logo: url("./icons/quantum/firefox-logo-developer-edition.svg") !important;
+  }
+  @media -moz-pref("uc.logo.quantum.nightly") {
+    --quantum-logo: url("./icons/quantum/firefox-logo-nightly.svg") !important;
+  }
+  &[fxastatus="login-failed"] {
+    --avatar-image-url: url("./icons/avatar.svg") !important;
+  }
+  &[fxastatus="not_configured"] {
+    --avatar-image-url: url("./icons/avatar-empty.svg") !important;
+  }
+}
+:is(img, image)[src="chrome://branding/content/icon32.png"] {
+  @media -moz-pref("uc.logo.quantum.beta") {
+    --quantum-logo: url("./icons/quantum/firefox-logo.svg");
+  }
+  @media -moz-pref("uc.logo.quantum") {
+    content: var(--quantum-logo) !important;
+  }
+}
+/* context fill fixes */
+#context-navigation .menuitem-iconic {
+  -moz-context-properties: fill, stroke !important;
+  fill: currentColor !important;
+}
+/* redefine this rule since firefox hates relative paths </3 /s */
+.menu-icon {
+  menuitem:where(.menuitem-iconic, [image]) > &, menu:where(.menu-iconic) > & {
+    &:where(:not([srcset])) {
+      content: var(--menuitem-icon) !important;
+    }
+  }
+}
+/* shadow dom icons :( */
+#main-button .button-background {
+  background-image: var(--button-icon, revert-rule) !important;
+}
+/* tab icons */
+#tabs-newtab-button, #new-tab-button {
+	list-style-image: url("./icons/add.svg") !important;
+}
+.tab-close-button {
+  list-style-image: url("./icons/close-tab.svg") !important;
+  -moz-context-properties: fill !important;
+  fill: currentColor !important;
+  stroke-linecap: round !important;
+}
+.tab-audio-button {
+	--icon-size: 16px !important;
+  &[soundplaying] {
+  	--button-icon: url("./icons/tab-audio-playing.svg") !important;
+  }
+  &[muted] {
+  	--button-icon: url("./icons/tab-audio-muted.svg") !important;
+  }
+  &[activemedia-blocked] {
+  	--button-icon: url("./icons/tab-audio-blocked.svg") !important;
+  }
+  &[pictureinpicture] {
+  	--button-icon: url("./icons/pictureinpicture.svg") !important;
+  }
+}
+/* navbar icons */
+#back-button {
+	list-style-image: url("./icons/back.svg") !important;
+}
+#forward-button {
+	list-style-image: url("./icons/forward.svg") !important;
+}
+/* todo: reload animation if there even still is one */
+#reload-button {
+	list-style-image: url("./icons/reload.svg") !important;
+}
+#stop-button {
+	list-style-image: url("./icons/stop.svg") !important;
+}
+#home-button {
+	list-style-image: url("./icons/home.svg") !important;
+}
+
+/* downloads icon */
+#downloads-indicator-anchor {
+	list-style-image: url("./icons/download-icons.svg#arrow-with-bar") !important;
+}
+/* I can't be bothered to remake the animation lol */
+/* todo: REMAKE THE DAMN ANIMATION */
+#downloads-indicator-progress-outer {
+	border-radius: 999px;
+	background-image: none !important;
+	border: 2px solid var(--toolbarbutton-icon-fill) !important;
+}
+#downloads-indicator-progress-inner {
+	width: 12px !important;
+	height: 12px !important;
+}
+/* transition for downloads */
+/* https://searchfox.org/firefox-esr140/source/browser/themes/shared/downloads/indicator.css#129 */
+#downloads-indicator-start-image {
+	--anim-steps: 16 !important;
+	width: calc(20px * (var(--anim-steps) + 1)) !important;
+	list-style-image: url("./icons/notification-start-animation-r1.svg") !important;
+}
+#downloads-indicator-finish-image {	
+	--anim-frames: 26 !important;
+	--anim-steps: calc(var(--anim-frames) + 100) !important; /* Add 100 frames for doing the pause in the middle */
+	width: calc(20px * (var(--anim-frames) + 1)) !important;
+	list-style-image: url("./icons/notification-finish-animation-r2.svg") !important;
+	transform: translateX(0);
+}
+#downloads-button[animate][notification="finish"]
+	 > .toolbarbutton-badge-stack > #downloads-indicator-finish-box >
+	#downloads-indicator-finish-image {
+	animation-duration: calc(var(--anim-steps) * 16.667ms) !important;
+	animation-name: downloadsButtonFinishedNotification-old !important;
+	transform: translateX(calc(var(--anim-frames) * -20px));
+}
+@keyframes downloadsButtonFinishedNotification-old {
+	from {
+		animation-timing-function: steps(18);
+		transform: translateX(0);
+	}
+	14.28% { /* 18th frame (18/126) */
+		transform: translateX(calc(18 * -20px));
+	}
+	93.65% { /* Wait 100 frames of time, but resume from 18th frame (118/126) */
+		animation-timing-function: steps(8);
+		transform: translateX(calc(18 * -20px));
+	}
+}
+/* todo: figure out why this is here or delete */
+/*#downloads-button[attention="success"] > .toolbarbutton-badge-stack > #downloads-indicator-anchor > #downloads-indicator-icon {
+	fill: var(--photon-accent) !important;
+}*/
+
+#unified-extensions-button {
+	list-style-image: url("./icons/extensions.svg") !important;
+}
+
+#library-button {
+	list-style-image: url("./icons/library.svg") !important;
+}
+#sidebar-button {
+	list-style-image: url("./icons/sidebars.svg") !important;
+}
+#history-panelmenu {
+	list-style-image: url("./icons/history.svg") !important;
+}
+#bookmarks-menu-button {
+	list-style-image: url("./icons/bookmark-star-on-tray.svg") !important;
+}
+#characterencoding-button {
+	list-style-image: url("./icons/characterEncoding.svg") !important;
+}
+.private-browsing-indicator-icon {
+	list-style-image: url("./icons/private-browsing.svg") !important;
+}
+#reset-pbm-toolbar-button {
+	list-style-image: url("./icons/flame.svg") !important;
+}
+/* i miss pocket, this is only here for commemorative purposes */
+/* rip bozo */
+#save-to-pocket-button {
+	list-style-image: url("./icons/pocket-outline.svg") !important;
+}
+#save-to-pocket-button[open] {
+	list-style-image: url("./icons/pocket.svg") !important;
+}
+#find-button {
+	list-style-image: url("./icons/find-in-page.svg") !important;
+}
+#privatebrowsing-button {
+	list-style-image: url("./icons/privateBrowsing.svg") !important;
+}
+#add-ons-button {
+	list-style-image: url("./icons/extensions.svg") !important;
+}
+#sync-button {
+	list-style-image: url("./icons/sync.svg") !important;
+}
+#new-window-button {
+	list-style-image: url("./icons/new-window.svg") !important;
+}
+#preferences-button {
+	list-style-image: url("./icons/settings.svg") !important;
+}
+#fullscreen-button {
+	list-style-image: url("./icons/fullscreen.svg") !important;
+}
+#screenshot-button {
+	list-style-image: url("./icons/screenshot.svg") !important;
+}
+#zoom-in-button image {
+	list-style-image: url("./icons/zoom-in.svg") !important;
+}
+/* todo: figure out why this is here or delete */
+/*#widget-overflow-fixed-list #zoom-in-button image {
+	padding-left: revert !important;
+}*/
+#zoom-out-button {
+	list-style-image: url("./icons/zoom-out.svg") !important;
+}
+#print-button {
+	list-style-image: url("./icons/print1.svg") !important;
+}
+#logins-button {
+	list-style-image: url("./icons/login.svg") !important;
+}
+#translations-button-icon {
+	list-style-image: url("./icons/translations.svg") !important;
+}
+#translations-button-circle-arrows {
+	list-style-image: url("./icons/loading.svg") !important;
+}
+#copy-button, #select-translations-panel-copy-button {
+	list-style-image: url("./icons/edit-copy.svg") !important;
+}
+#firefox-view-button {
+	list-style-image: url("./icons/firefox-view.svg") !important;
+}
+/* todo: add the rest of the navbar icons */
+/* save page, share, send tab, forget, tab groups, mini window */
+/* import bookmarks, search and manage tabs */
+/* overflow icons */
+#PlacesChevron,
+#nav-bar-overflow-button {
+	list-style-image: url("./icons/command-chevron.svg") !important;
+}
+#PlacesChevron[open],
+#nav-bar-overflow-button[open] {
+	list-style-image: url("./icons/command-chevron-rotate-90.svg") !important;
+}
+menupopup > menu::after {
+	background-image: none !important;
+}
+
+/* appmenu icons */
+/* todo: get an update and clean this up */
+#PanelUI-menu-button {
+	list-style-image: url("./icons/menu.svg") !important;
+}
+#PanelUI-menu-button[badge-status="update-available"], #PanelUI-menu-button[badge-status="update-downloading"],
+#PanelUI-menu-button[badge-status="update-manual"], #PanelUI-menu-button[badge-status="update-restart"],
+#PanelUI-menu-button[badge-status="update-unsupported"], #PanelUI-menu-button[badge-status="addon-alert"],
+#PanelUI-menu-button[badge-status="fxa-needs-authentication"] {
+	list-style-image: url("./icons/menu-badged.svg") !important;
+}
+#PanelUI-menu-button .toolbarbutton-badge {
+	background: #74BF43 url("./icons/update-badge.svg") no-repeat center !important;
+	min-width: 12px !important;
+	max-width: 12px !important;
+	height: 12px !important;
+	border-radius: 50% !important;
+	margin: -7px -3px 0 !important;
+}
+#appMenu-popup .panel-banner-item {
+	&[notificationid="update-available"], &[notificationid="update-downloading"], &[notificationid="update-manual"], &[notificationid="update-restart"] {
+		& > .toolbarbutton-icon {
+			background: #74BF43 url("./icons/update-badge.svg") no-repeat center !important;
+			border-radius: 50% !important;
+		}
+	}
+}
+/* end todo */
+
+/* urlbar icons */
+#star-button, #context-bookmarkpage, #pageAction-panel-bookmark {
+	list-style-image: url("./icons/bookmark-hollow.svg") !important;
+	--menuitem-icon: url("./icons/bookmark-hollow.svg") !important;
+	&[starred] {
+		list-style-image: url("./icons/bookmark.svg") !important;
+		--menuitem-icon: url("./icons/bookmark.svg") !important;
+	}
+}
+#reader-mode-button-icon {
+	list-style-image: url("./icons/readerMode.svg") !important;
+}
+
+/* context menu icons */
+#context-back {
+	--menuitem-icon: url("./icons/back.svg") !important;
+}
+#context-forward {
+	--menuitem-icon: url("./icons/forward.svg") !important;
+}
+#context-reload {
+	--menuitem-icon: url("./icons/reload.svg") !important;
+}
+#context-stop {
+	--menuitem-icon: url("./icons/stop.svg") !important;
 }

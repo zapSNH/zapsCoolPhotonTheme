@@ -1,4 +1,11 @@
 /* in-browser popups (appmenu, extension popups, etc.) */
 :root {
-  --a: 1px;
+  --panel-menuitem-margin: 0 !important;
+  --panel-menuitem-border-radius: 0 !important;
+  --panel-menuitem-padding-block: 4px !important;
+  --panel-separator-padding: 4px 0 !important;
+  --panel-subview-body-padding: 4px 0 !important;
+}
+#appMenu-fxa-separator::before {
+  border-image: none !important;
 }

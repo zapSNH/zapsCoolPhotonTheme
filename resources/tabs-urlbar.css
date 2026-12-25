@@ -103,6 +103,7 @@
   .tab-close-button {
     order: 4;
     border-radius: var(--photon-border-radius) !important;
+    padding: 0 !important;
   }
 }
 /* new tab button */
@@ -126,9 +127,9 @@
   --urlbar-background-border-top-radius-open: var(--photon-border-radius) !important;
   --urlbar-input-container-border-width-open: 1px !important;
   
-  /* overhang */
+  /* overhang *//* todo: figure out if i really need to change this
   --urlbar-background-overhang-open: 7px !important;
-  --urlbarview-joint-background-outset-inline: 4px !important;
+  --urlbarview-joint-background-outset-inline: 4px !important;*/
   
   /* padding */
   --urlbar-input-container-padding: 0 !important;
