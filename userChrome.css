@@ -4,6 +4,9 @@
 /* global variables */
 @import url("./resources/global.css");
 
+/* theme */
+@import url("./resources/theme.css");
+
 /* tabs and urlbar */
 @import url("./resources/tabs-urlbar.css");
 

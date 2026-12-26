@@ -1,5 +1,8 @@
 /* zap's cool photon theme rewrite 1 */
 /* userContent.css */
 
+/* global variables */
+@import url("./resources/global.css");
+
 /* custom content css */
 @import url("./customContent.css");

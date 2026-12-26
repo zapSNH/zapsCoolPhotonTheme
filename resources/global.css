@@ -4,63 +4,54 @@
   --photon-accent: #0a84ff;
   --photon-accent-dark: #0a84ff;
   --photon-accent-light: #74c0ff;
-  
+
   /* speed */
-	--photon-easing-function: cubic-bezier(.07,.95,0,1);
-	--photon-speed-1: 0.2s;
-	--photon-speed-2: 0.25s;
-	--photon-speed-3: 0.3s;
-  
+  --photon-easing-function: cubic-bezier(0.07, 0.95, 0, 1);
+  --photon-speed-1: 0.2s;
+  --photon-speed-2: 0.25s;
+  --photon-speed-3: 0.3s;
+
   /* border radii */
   --photon-border-radius: 2px;
   --photon-border-radius-large: 4px;
   --photon-panel-border-radius: 0px;
-  
+
   --panel-border-radius: var(--photon-panel-border-radius) !important;
   --border-radius-small: var(--photon-border-radius) !important;
   --border-radius-medium: var(--photon-border-radius-large) !important;
   --border-radius-large: var(--photon-border-radius-large) !important;
   --border-radius-xlarge: var(--photon-border-radius-large) !important;
-  
+
   /* back button */
   --photon-back: transparent;
-	--photon-back-hover: transparent;
-	--photon-back-active: transparent;
-	--photon-back-outline: hsla(240,5%,5%,.3);
-	--photon-back-shadow: 0 1px 6px hsla(0,0%,0%,.1);
-  
+  --photon-back-hover: transparent;
+  --photon-back-active: transparent;
+  --photon-back-outline: hsla(240, 5%, 5%, 0.3);
+  --photon-back-shadow: 0 1px 6px hsla(0, 0%, 0%, 0.1);
+
   /* padding */
   --toolbarbutton-padding-inner: 6px !important;
-  
+
   /* misc */
   --inactive-titlebar-opacity: 1 !important;
 }
 @media (prefers-color-scheme: dark) {
-	:root {
-  	--photon-back: var(--toolbarbutton-background-color-hover);
-		--photon-back-hover: var(--toolbarbutton-background-color-active);
-		--photon-back-active: hsla(0,0%,100%,.4);
-	}
+  :root {
+    --photon-back: var(--toolbarbutton-background-color-hover);
+    --photon-back-hover: var(--toolbarbutton-background-color-active);
+    --photon-back-active: hsla(0, 0%, 100%, 0.4);
+  }
 }
 @media (prefers-reduced-motion) {
-	:root {
-		--photon-speed-1: 0s;
-		--photon-speed-2: 0s;
-		--photon-speed-3: 0s;
-	}
+  :root {
+    --photon-speed-1: 0s;
+    --photon-speed-2: 0s;
+    --photon-speed-3: 0s;
+  }
 }
 /* windows is rounder */
 @media not (-moz-platform: windows) {
   :root {
     --photon-border-radius: 4px;
   }
-}
-
-/* themes */
-#nav-bar {
-  /* apparently themes with a border between the navbar and */
-  /* tab bar make the chrome 1px taller... */
-  border-top: none !important;
-  /* box-shadow is RIGHT THERE how did y'all miss that */
-  box-shadow: 0 -1px var(--tabs-navbar-separator-color);
 }

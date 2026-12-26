@@ -1,0 +1,8 @@
+/* themes */
+#nav-bar {
+  /* apparently themes with a border between the navbar and */
+  /* tab bar make the chrome 1px taller... */
+  border-top: none !important;
+  /* box-shadow is RIGHT THERE how did y'all miss that */
+  box-shadow: 0 -1px var(--tabs-navbar-separator-color);
+}
