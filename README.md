@@ -4,7 +4,9 @@
 </h1>
 
 > [!NOTE]
-> A complete rewrite of the theme is planned, so development on the current iteration of this theme is paused.
+> Rewrite in progress. Development on the current iteration of this theme is paused.
+> 
+> It is available at [`rewrite1`](https://github.com/zapSNH/zapsCoolPhotonTheme/tree/rewrite1).
 > 
 > See issue [#87](https://github.com/zapSNH/zapsCoolPhotonTheme/issues/87) for more information.
 <p align="center">
@@ -45,6 +47,7 @@ ____
 | **115/128esr**  | ✔️     | ✔️             | No longer updated |
 | **153esr**      | ✔️     | ✔️             | |
 | **160**         | ✔️     | ✔️             | |
+| **163**         | ✔️     | ✔️             | See [`rewrite1`](https://github.com/zapSNH/zapsCoolPhotonTheme/tree/rewrite1) |
 
 macOS should be compatible, though issues may arise due to a lack of testing. Feel free to open issues/discussions regarding the theme on macOS.
 
