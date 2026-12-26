@@ -265,7 +265,7 @@ menupopup > menu::after {
 	background-image: none !important;
 }
 
-/* appmenu icons */
+/* appmenu button icons */
 /* todo: get an update and clean this up */
 #PanelUI-menu-button {
 	list-style-image: url("./icons/menu.svg") !important;
@@ -293,7 +293,153 @@ menupopup > menu::after {
 	}
 }
 /* end todo */
+/* appmenu icons */
+:root {
+	/* todo: revisit */
+	--appmenu-icon-inline-end: 8px;
+	--appmenu-noicon-inline-end: 24px;
+}
+#protections-popup-mainView .subviewbutton-nav:not(.notFound),
+.widget-overflow-list .subviewbutton-nav,
+.PanelUI-subView .subviewbutton-nav, 
+.tab-preview-add-note.subviewbutton-nav {
+  &::after {	
+		/* todo: actually make an arrow-right icon */
+		content: url("./icons/back-12.svg") !important;
+	  scale: -1 1;
+  }
+}
+#appMenu-fxa-status2 {
+	#appMenu-fxa-label2::before {
+    	content: "";
+    	display: block;
+    	width: 18px;
+			height: 18px;
+			background-repeat: no-repeat;
+			background-position: center;
+    	background-image: url("./icons/avatar-empty.svg");
+    	margin-inline-end: var(--appmenu-icon-inline-end);
+    	-moz-context-properties: fill;
+			fill: currentColor;
+  }
+	&:not([fxastatus="signedin"], [fxastatus="unverified"], [fxastatus="login-failed"]) 
+	  #appMenu-fxa-label2::before {
+  	background-image: url("./icons/avatar-empty.svg");
+  }
+	
 
+	&:is([fxastatus="signedin"], [fxastatus="unverified"], [fxastatus="login-failed"]) 
+	  #appMenu-fxa-label2::before {
+    background-image: var(--avatar-image-url);
+		border-radius: 999px !important;
+	  background-size: 18px;
+	  outline: solid #ffffff33 1px;
+  }
+}
+#appMenu-mainView .panel-subview-body {
+	> .subviewbutton:not(#appMenu-profiles-button) > .toolbarbutton-icon,
+	#appMenu-zoom-controls::before {
+    margin-inline-end: var(--appmenu-icon-inline-end) !important;
+    -moz-context-properties: fill;
+		fill: currentColor;
+	}
+	.toolbarbutton-icon {
+		#appMenu-new-tab-button2 & {
+		  list-style-image: url("./icons/new-tab.svg") !important;
+		}
+		#appMenu-new-window-button2 & {
+		  list-style-image: url("./icons/new-window.svg") !important;
+		}
+    #appMenu-new-private-window-button2 & {
+	    list-style-image: url("./icons/privateBrowsing.svg") !important;
+		}
+		
+    #appMenu-history-button & {
+    	list-style-image: url("./icons/history.svg") !important;
+    }
+		#appMenu-bookmarks-button & {
+    	list-style-image: url("./icons/bookmark-star-on-tray.svg") !important;
+    }
+		/* todo: make tab groups icon */
+		#appMenu-tab-groups-button & {
+    	list-style-image: url("./icons/tab.svg") !important;
+    }
+    #appMenu-downloads-button & {
+    	list-style-image: url("./icons/download-icons.svg#arrow-with-bar") !important;
+    }
+    #appMenu-passwords-button & {
+    	list-style-image: url("./icons/login.svg") !important;
+    }
+    #appMenu-extensions-themes-button & {
+    	list-style-image: url("./icons/extensions.svg") !important;
+    }
+		
+		#appMenu-print-button2 & {
+    	list-style-image: url("./icons/print1.svg");
+    }
+    #appMenu-save-file-button2 & {
+    	list-style-image: url("./icons/save.svg") !important;
+    }
+		/* why is this 17 pixels wide */
+    #appMenu-translate-button.subviewbutton & {
+    	list-style-image: url("./icons/translations.svg");
+    	margin-inline-end: calc(var(--appmenu-icon-inline-end) - 1px) !important;
+    }
+    #appMenu-find-button2 & {
+    	list-style-image: url("./icons/find-in-page.svg") !important;
+    }
+		
+    #appMenu-settings-button & {
+    	list-style-image: url("./icons/settings.svg") !important;
+    }
+    #appMenu-report-broken-site-button & {
+    	list-style-image: url("./icons/warning-16.svg") !important;
+    }
+    #appMenu-more-button2 & {
+    	list-style-image: url("./icons/developer.svg") !important;
+    }
+    #appMenu-help-button2 & {
+    	list-style-image: url("./icons/help.svg") !important;
+    	width: 16px !important;
+    }
+		
+		#appMenu-quit-button2 & {
+    	list-style-image: url("./icons/quit.svg") !important;
+    }
+	}
+	/* todo: finish zoom styling */
+	#appMenu-zoom-controls {
+		margin-top: var(--panel-separator-padding-block) !important;
+		padding-top: var(--panel-separator-padding-block) !important;
+		border-top: 1px solid var(--panel-separator-color) !important;
+		&::before {
+    	content: "";
+    	display: block;
+    	background-image: url("./icons/zoom.svg");
+    	background-repeat: no-repeat;
+    	width: 16px;
+    	height: 16px;
+    }
+		/* todo: figure out why the hell it murders the hover effect when i apply list-style-image */
+		#appMenu-zoomReduce-button2:hover,
+    #appMenu-zoomEnlarge-button2:hover {
+			border-radius: 999px !important;
+    	background: var(--button-background-color-menu-hover) !important;
+    }
+    #appMenu-zoomReduce-button2 {
+    	list-style-image: url("./icons/zoom-out.svg") !important;
+    }
+    #appMenu-zoomEnlarge-button2 {
+    	list-style-image: url("./icons/zoom-in.svg") !important;
+    }
+    #appMenu-fullscreen-button2 {
+    	list-style-image: url("./icons/fullscreen.svg") !important;
+    }
+    #appMenu-fullscreen-button2[checked] {
+    	list-style-image: url("./icons/fullscreen-exit.svg") !important;
+    }
+	}
+}
 /* urlbar icons */
 #star-button, #context-bookmarkpage, #pageAction-panel-bookmark {
 	list-style-image: url("./icons/bookmark-hollow.svg") !important;
